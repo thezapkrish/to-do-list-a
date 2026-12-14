@@ -1,0 +1,42 @@
+@baseUrl = http://localhost:8000
+@taskId = PASTE_TASK_ID_HERE
+
+### 1. Create Task (201 Created)
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Complete REST API Assignment",
+  "description": "Implement CRUD endpoints and verify in Postman",
+  "dueDate": "2026-12-15T18:00:00.000Z"
+}
+
+### 2. Create Task - Validation Failure (400 Bad Request)
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{}
+
+### 3. Get All Tasks (200 OK)
+GET {{baseUrl}}/api/tasks
+
+### 4. Get Completed Tasks Only (200 OK)
+GET {{baseUrl}}/api/tasks?completed=true
+
+### 5. Get Single Task by ID (200 OK)
+GET {{baseUrl}}/api/tasks/{{taskId}}
+
+### 6. Get Non-Existent Task (404 Not Found)
+GET {{baseUrl}}/api/tasks/000000000000000000000000
+
+### 7. Update Task by ID (200 OK)
+PUT {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "title": "Complete REST API Assignment (Updated)",
+  "isCompleted": true
+}
+
+### 8. Delete Task by ID (200 OK)
+DELETE {{baseUrl}}/api/tasks/{{taskId}}
